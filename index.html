@@ -201,7 +201,7 @@ const SINSS_CASE = {
     "number": "S9",
     "kicker": "PTA Clinical Reasoning · SINSS",
     "title": "Hip Labral Tear - Yoga Instructor",
-    "lede": "You're the PTA treating a yoga instructor with six weeks of left anterior hip pain after a deep-flexion injury. Interview her to determine SINSS, then choose interventions that improve hip control without reproducing impingement.",
+    "lede": "You're the PTA treating a yoga instructor with six weeks of left anterior hip pain after a deep-flexion injury. Interview her to determine SINSS, then choose interventions that improve hip capacity and allow her to return to teaching.",
     "duration": "~10 minutes · interview · classify · treat",
     "patient": {
       "initials": "AV",
@@ -256,7 +256,7 @@ const SINSS_CASE = {
     {
       "dim": "Irritability",
       "q": "How easily is it triggered, and how long does it take to settle?",
-      "a": "It takes about 20 minutes of prolonged sitting or repeated modified hip-flexion activity to build a noticeable flare, and about 20 minutes after changing position for it to return to baseline. A single deep-flexion position can still pinch immediately, so I avoid that range."
+      "a": "It takes about 20 minutes of prolonged sitting or repeated modified hip-flexion activity to build a noticeable flare, and about 20 minutes after changing position for it to return to baseline."
     },
     {
       "dim": "Nature",
@@ -302,7 +302,7 @@ const SINSS_CASE = {
         "High"
       ],
       "correct": "Moderate",
-      "why": "With sustained or repeated functional exposure, symptoms take about 20 minutes to occur and about 20 minutes to ease. The immediate pinch at a specific end-range position is a mechanical trigger, but the comparable build-and-recovery times support moderate irritability."
+      "why": "With sustained or repeated functional exposure, symptoms take about 20 minutes to occur and about 20 minutes to ease. The immediate pinch at a specific end-range position is a mechanical response."
     },
     {
       "letter": "N",
@@ -350,9 +350,9 @@ const SINSS_CASE = {
         "why": "Anterior pelvic tilt may contribute to provocative mechanics, so controlled lumbopelvic positioning is relevant."
       },
       {
-        "label": "Hip-flexor mobility without anterior pinching",
+        "label": "Hip flexor stretch",
         "verdict": "perform",
-        "why": "The hip flexors are tight; use a position that avoids combined deep flexion and internal rotation."
+        "why": "The hip flexors are tight. Stretching in an appropriate position will improve mobility and support pelvic control."
       },
       {
         "label": "Graded yoga-task modification and rehearsal",
@@ -384,11 +384,12 @@ const SINSS_CASE = {
   "expert": {
     "heading": "Build hip capacity outside the impingement position",
     "paragraphs": [
-      "Alicia has a subacute, mechanically provoked nociceptive presentation that has not yet changed. Deep flexion is an immediate trigger, whereas distraction is relieving, so treatment should improve strength and control while temporarily reducing exposure to the provocative position.",
-      "Prioritize hip stabilizer strength, pelvic mechanics, symptom-relieving mobility, and graded rehearsal of modified yoga tasks. Do not use painful deep flexion as a stretching strategy; restore tolerance progressively, and refer back if locking, escalating symptoms, or failure to progress changes the clinical picture."
+      "Alicia has a subacute, mechanically provoked nociceptive presentation that has not yet changed. Deep flexion is an immediate trigger, whereas distraction is relieving, so treatment should improve hip stability and mobility in non-provocative positions.",
+      "Prioritize hip stabilizer strength, pelvic mechanics, symptom-relieving mobility, and graded rehearsal of modified yoga tasks. Avoid aggressive stretching or end-range loading into deep flexion until symptoms improve further."
     ]
   }
-};;
+};
+
 /* =====================================================================
    ▲▲▲  CASE END — engine below; leave it alone.
    ===================================================================== */
@@ -459,7 +460,7 @@ function renderPOC(s){
 function renderInterview(s){
   s.innerHTML = `
     <div class="phase-tag">Phase 2 · Interview</div>
-    <div class="phase-title">Ask what you need to place the patient’s status</div>
+    <div class="phase-title">Ask what you need to place the patient's status</div>
     <p class="phase-sub">Each question maps to part of the SINSS picture. Ask enough to classify all five — answers collect in the findings panel.</p>
     <div class="qgrid" id="qgrid"></div>
     <div class="start-row"><button class="btn" id="toClass" onclick="next()" ${state.asked.length? "":"disabled"}>Classify her status →</button></div>`;
@@ -508,7 +509,7 @@ function renderSinssRead(){
 function renderSinss(s){
   s.innerHTML = `
     <div class="phase-tag">Phase 3 · Classify</div>
-    <div class="phase-title">Set the patient’s SINSS values</div>
+    <div class="phase-title">Set the patient's SINSS values</div>
     <p class="phase-sub">Use the findings on the right. Pick once per row — you'll see whether it holds up and why.</p>
     <div id="sinssq"></div>
     <div class="start-row"><button class="btn" id="toIv" onclick="next()" disabled>Choose interventions →</button></div>`;
